@@ -58,9 +58,9 @@ export default layout(html`
           <h3>Norwegian School of Information Technology</h3>
           <p>
             <em>Bachelor’s degree in Computer Science</em>, from
-            <time datetime="2013-04">April 2013</time>
+            <time datetime="2011">2011</time>
             to
-            <time datetime="2018-05">May 2018</time>
+            <time datetime="2014">2014</time>
           </p>
         </article>
       </li>
