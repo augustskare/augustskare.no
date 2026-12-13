@@ -6,19 +6,29 @@ export default function bookshelf(
 ) {
   return layout(
     html`
-      <a href="/" class="title">August Skare</a>
       <h1>Bookshelf</h1>
-      ${collections.map((collection) => {
-        return html`
-          <section>
-            <h2>${collection.title}</h2>
-            <ol reversed="reversed">
-              ${collection.books.map((book) => html`<li>${book.title} <small>${book.author}</small></li>`)}
-            </ol>
-          </section>
-        `;
-      })}
+      ${collections
+        .filter((collection) => collection.books.length > 0)
+        .map((collection) => {
+          return html`
+            <section>
+              <h2>${collection.title}</h2>
+              <ol reversed="reversed">
+                ${collection.books.map(
+                  (book) => html`<li>
+                    ${book.title}
+                    <small><span class="visually-hidden">by</span> ${book.author}</small>
+                  </li>`,
+                )}
+              </ol>
+            </section>
+          `;
+        })}
     `,
-    "Bookself",
+    {
+      title: "Bookshelf",
+      description: "Books August Skare is reading and has read, by year.",
+      header: html`<a href="/" class="title">August Skare</a>`,
+    },
   );
 }
