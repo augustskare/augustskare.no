@@ -7,9 +7,9 @@ type Theme = "home" | "bookshelf";
 
 export function layout(
   children: SafeHtml,
-  options: { title?: string; description?: string; header?: SafeHtml; theme?: Theme } = {},
+  options: { title?: string; description?: string; theme?: Theme } = {},
 ): SafeHtml {
-  const { title, description = DEFAULT_DESCRIPTION, header, theme = "home" } = options;
+  const { title, description = DEFAULT_DESCRIPTION, theme = "home" } = options;
   return html`<!doctype html>
     <html lang="en" data-theme="${theme}">
       <head>
@@ -22,12 +22,12 @@ export function layout(
         <link rel="stylesheet" href="/style.css" />
       </head>
       <body>
-        ${header ? html`<header>${header}</header>` : ""}
         <main>${children}</main>
 
         <footer>
           <nav aria-label="Site">
             <ul>
+              <li><a href="/">/</a></li>
               <li><a href="/bookshelf">/bookshelf</a></li>
             </ul>
           </nav>

@@ -6,7 +6,7 @@ export default function bookshelf(
 ) {
   return layout(
     html`
-      <h1>Bookshelf</h1>
+      <h1 class="title">Bookshelf</h1>
       ${collections
         .filter((collection) => collection.books.length > 0)
         .map((collection) => {
@@ -29,7 +29,6 @@ export default function bookshelf(
       title: "Bookshelf",
       theme: "bookshelf",
       description: "Books August Skare is reading and has read, by year.",
-      header: html`<a href="/" class="title">August Skare</a>`,
     },
   );
 }

@@ -125,6 +125,13 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
+/* Cross-fades page navigations; browsers without support just navigate. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
