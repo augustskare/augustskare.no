@@ -13,55 +13,56 @@
 }
 
 /* One Radix Colors scale per page: grass for home (and the default), bronze for
-   the bookshelf, plum for the 404. Background is step 3 in light and step 2 in
-   dark; border is 6, underline 8, link 11 and text 12. */
+   the bookshelf, plum for the 404. Background is step 2 in light and step 1 in
+   dark, underline 7 and link 11. Border (6) and text (12) come from the matching
+   gray: olive, sand and mauve. */
 :root {
-  --background: #e9f6e9;
-  --border: #b2ddb5;
-  --underline: #65ba74;
+  --background: #f5fbf5;
+  --border: #d7dad7;
+  --underline: #94ce9a;
   --link: #2a7e3b;
-  --text: #203c25;
+  --text: #1d211c;
 }
 
 [data-theme="bookshelf"] {
-  --background: #f6edea;
-  --border: #dfcdc5;
-  --underline: #c2a499;
+  --background: #fdf7f5;
+  --border: #dad9d6;
+  --underline: #d3bcb3;
   --link: #7d5e54;
-  --text: #43302b;
+  --text: #21201c;
 }
 
 [data-theme="not-found"] {
-  --background: #fbebfb;
-  --border: #e9c2ec;
-  --underline: #cf91d8;
+  --background: #fdf7fd;
+  --border: #dbd8e0;
+  --underline: #deade3;
   --link: #953ea3;
-  --text: #53195d;
+  --text: #211f26;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #141a15;
-    --border: #2d5736;
-    --underline: #3e7949;
+    --background: #0e1511;
+    --border: #383a36;
+    --underline: #366740;
     --link: #71d083;
-    --text: #c2f0c2;
+    --text: #eceeec;
   }
 
   [data-theme="bookshelf"] {
-    --background: #1c1917;
-    --border: #493e3a;
-    --underline: #6f5f58;
+    --background: #141110;
+    --border: #3b3a37;
+    --underline: #5a4c47;
     --link: #d4b3a5;
-    --text: #ede0d9;
+    --text: #eeeeec;
   }
 
   [data-theme="not-found"] {
-    --background: #201320;
-    --border: #5e3061;
-    --underline: #92549c;
+    --background: #181118;
+    --border: #3c393f;
+    --underline: #734079;
     --link: #e796f3;
-    --text: #f4d4f4;
+    --text: #eeeef0;
   }
 }
 
