@@ -12,19 +12,57 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* One Radix Colors scale per page: grass for home (and the default), bronze for
+   the bookshelf, plum for the 404. Background is step 2 in light and step 1 in
+   dark, underline 7 and link 11. Border (6) and text (12) come from the matching
+   gray: olive, sand and mauve. */
 :root {
-  --mauve1: hsl(300, 20%, 99%);
-  --mauve6: hsl(278, 4.1%, 89.1%);
-  --mauve11: hsl(252, 4%, 44.8%);
-  --mauve12: hsl(260, 25%, 11%);
+  --background: #f5fbf5;
+  --border: #d7dad7;
+  --underline: #94ce9a;
+  --link: #2a7e3b;
+  --text: #1d211c;
+}
+
+[data-theme="bookshelf"] {
+  --background: #fdf7f5;
+  --border: #dad9d6;
+  --underline: #d3bcb3;
+  --link: #7d5e54;
+  --text: #21201c;
+}
+
+[data-theme="not-found"] {
+  --background: #fdf7fd;
+  --border: #dbd8e0;
+  --underline: #deade3;
+  --link: #953ea3;
+  --text: #211f26;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --mauve1: hsl(246, 6%, 9%);
-    --mauve6: hsl(244, 4.9%, 21.5%);
-    --mauve11: hsl(253, 4%, 63.7%);
-    --mauve12: hsl(256, 6%, 93.2%);
+    --background: #0e1511;
+    --border: #383a36;
+    --underline: #366740;
+    --link: #71d083;
+    --text: #eceeec;
+  }
+
+  [data-theme="bookshelf"] {
+    --background: #141110;
+    --border: #3b3a37;
+    --underline: #5a4c47;
+    --link: #d4b3a5;
+    --text: #eeeeec;
+  }
+
+  [data-theme="not-found"] {
+    --background: #181118;
+    --border: #3c393f;
+    --underline: #734079;
+    --link: #e796f3;
+    --text: #eeeef0;
   }
 }
 
@@ -35,8 +73,8 @@
 }
 
 html {
-  color: var(--mauve12);
-  background-color: var(--mauve1);
+  color: var(--text);
+  background-color: var(--background);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -75,6 +113,18 @@ p {
   font-size: 1em;
 }
 
+a {
+  color: var(--link);
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
 /* Cross-fades page navigations; browsers without support just navigate. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -102,7 +152,7 @@ p {
 footer {
   font-size: 0.85em;
   border-block-start: 1px solid;
-  border-color: var(--mauve6);
+  border-color: var(--border);
   ul {
     list-style: none;
     padding-inline-start: 0;

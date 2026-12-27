@@ -2,13 +2,16 @@ import { html, type SafeHtml } from "remix/html-template";
 
 const DEFAULT_DESCRIPTION = "August Skare, frontend developer living in Tromsø, Norway.";
 
+/** Color themes defined in public/style.css. "home" is the default there. */
+type Theme = "home" | "bookshelf";
+
 export function layout(
   children: SafeHtml,
-  options: { title?: string; description?: string } = {},
+  options: { title?: string; description?: string; theme?: Theme } = {},
 ): SafeHtml {
-  const { title, description = DEFAULT_DESCRIPTION } = options;
+  const { title, description = DEFAULT_DESCRIPTION, theme = "home" } = options;
   return html`<!doctype html>
-    <html lang="en">
+    <html lang="en" data-theme="${theme}">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

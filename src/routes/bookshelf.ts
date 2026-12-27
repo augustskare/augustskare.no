@@ -27,6 +27,7 @@ export default function bookshelf(
     `,
     {
       title: "Bookshelf",
+      theme: "bookshelf",
       description: "Books August Skare is reading and has read, by year.",
     },
   );
