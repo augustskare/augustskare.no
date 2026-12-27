@@ -4,9 +4,9 @@ const DEFAULT_DESCRIPTION = "August Skare, frontend developer living in Tromsø,
 
 export function layout(
   children: SafeHtml,
-  options: { title?: string; description?: string; header?: SafeHtml } = {},
+  options: { title?: string; description?: string } = {},
 ): SafeHtml {
-  const { title, description = DEFAULT_DESCRIPTION, header } = options;
+  const { title, description = DEFAULT_DESCRIPTION } = options;
   return html`<!doctype html>
     <html lang="en">
       <head>
@@ -19,12 +19,12 @@ export function layout(
         <link rel="stylesheet" href="/style.css" />
       </head>
       <body>
-        ${header ? html`<header>${header}</header>` : ""}
         <main>${children}</main>
 
         <footer>
           <nav aria-label="Site">
             <ul>
+              <li><a href="/">/</a></li>
               <li><a href="/bookshelf">/bookshelf</a></li>
             </ul>
           </nav>
